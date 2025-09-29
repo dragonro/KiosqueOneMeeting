@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<title>Kiosque One Meet</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              "display": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200">
+<div class="flex flex-col min-h-screen">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-slate-200 dark:border-slate-700/50 px-6 py-3">
+<div class="flex items-center gap-4">
+<div class="text-primary size-8">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path></svg>
+</div>
+<h2 class="text-lg font-bold">Kiosque One Meet</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBCVCc02T8ZO3XVKzmmPiYr9BTMyCdpiepimFeMyTeJD-_kc_DTH6aD-QvK5hQO9GSYYni_JWvjNanX0tdQHDXWwWMxc-qWsgkbP4U4UDHuYYoQB3MZB3iu_xDI-yhpL-Pv91XLpbgQL77R-3xrZ3lvwEJM4UTMWEtQ2mc3irHTYxSpyOWtNNSmVUWXDjFovSONKF2XzpMtq8X0ZfhfedLJfjeERQ8S1EMtZTnawuA4I01FK5D4lbI8MD2zuRpU9WUzqmFLvPQesA");'></div>
+</div>
+</header>
+<main class="flex-1 p-6">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full">
+<div class="lg:col-span-2 bg-white dark:bg-background-dark rounded-xl shadow-sm border border-slate-200 dark:border-slate-700/50">
+<div class="p-4 border-b border-slate-200 dark:border-slate-700/50 flex items-center justify-between gap-4">
+<h1 class="text-xl font-bold">Today's Upcoming Meetings</h1>
+<button id="refresh-button" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-white hover:bg-slate-100 dark:bg-background-dark dark:hover:bg-slate-800 px-3 py-2 text-sm font-semibold text-slate-600 dark:text-slate-200 transition-colors">
+<span class="material-symbols-outlined text-base">refresh</span>
+<span>Refresh</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left">
+<thead class="text-xs text-slate-500 dark:text-slate-400 uppercase bg-slate-50 dark:bg-slate-800/50">
+<tr>
+<th class="px-6 py-3" scope="col">Date</th>
+<th class="px-6 py-3" scope="col">Time</th>
+<th class="px-6 py-3" scope="col">Meeting ID</th>
+<th class="px-6 py-3 text-center" scope="col">Confirmed</th>
+<th class="px-6 py-3 text-center" scope="col">Declined</th>
+<th class="px-6 py-3 text-center" scope="col">Optional</th>
+</tr>
+</thead>
+<tbody id="meetings-body"></tbody>
+</table>
+<div id="meetings-empty-state" class="hidden px-6 py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+<p>No meetings</p>
+</div>
+<div id="meetings-error-state" class="hidden px-6 py-12 text-center text-sm text-red-500">
+<p>We couldn't load meetings. Please try again.</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="bg-white dark:bg-background-dark rounded-xl shadow-sm border border-slate-200 dark:border-slate-700/50">
+<div class="p-4 border-b border-slate-200 dark:border-slate-700/50">
+<h2 class="text-lg font-bold">Selected Meeting</h2>
+</div>
+<div class="p-4 space-y-4 text-sm">
+<div class="grid grid-cols-3 gap-4">
+<p class="text-slate-500 dark:text-slate-400">Title</p>
+<p id="selected-title" class="font-medium col-span-2">—</p>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<p class="text-slate-500 dark:text-slate-400">Time</p>
+<p id="selected-time" class="font-medium col-span-2">—</p>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<p class="text-slate-500 dark:text-slate-400">Meeting ID</p>
+<p id="selected-meeting-id" class="font-medium col-span-2">—</p>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<p class="text-slate-500 dark:text-slate-400">Status</p>
+<p id="selected-status" class="font-medium col-span-2">—</p>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<p class="text-slate-500 dark:text-slate-400">Cancellation reason</p>
+<p id="selected-cancel-reason" class="col-span-2 text-slate-600 dark:text-slate-300 text-sm">—</p>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<p class="text-slate-500 dark:text-slate-400">Room</p>
+<p id="selected-room" class="font-medium col-span-2">—</p>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<p class="text-slate-500 dark:text-slate-400">Organizer</p>
+<p id="selected-organizer" class="font-medium col-span-2">—</p>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<p class="text-slate-500 dark:text-slate-400">Join link</p>
+<p id="selected-join-link" class="font-medium col-span-2 truncate text-primary"></p>
+</div>
+</div>
+<div class="p-4 border-t border-slate-200 dark:border-slate-700/50">
+<button id="join-button" class="w-full bg-primary text-white font-bold py-2 px-4 rounded-lg flex items-center justify-center gap-2 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+<span class="material-symbols-outlined">videocam</span>
+<span>Join</span>
+</button>
+</div>
+<div class="p-4 border-t border-slate-200 dark:border-slate-700/50">
+<button id="cancel-button" class="w-full bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold py-2 px-4 rounded-lg transition-opacity disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+<span>Cancel Meeting</span>
+</button>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors py-2 px-4 rounded-lg bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-700/50 shadow-sm">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+
+<div id="cancel-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-900/60 p-4">
+<div class="w-full max-w-md rounded-xl bg-white dark:bg-background-dark shadow-lg border border-slate-200 dark:border-slate-700/50">
+<div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700/50 px-5 py-4">
+<h3 class="text-lg font-semibold">Cancel meeting</h3>
+<button id="cancel-modal-close" class="text-slate-500 hover:text-primary transition-colors" aria-label="Close cancellation popup">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="px-5 py-4 space-y-4">
+<p class="text-sm text-slate-600 dark:text-slate-300">Let attendees know why you are cancelling this meeting.</p>
+<p id="cancel-modal-meeting" class="text-sm font-medium text-slate-700 dark:text-slate-200"></p>
+<label class="flex flex-col gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+Reason
+<textarea id="cancel-reason" class="w-full rounded-lg border border-slate-200 dark:border-slate-700/50 bg-white dark:bg-background-dark px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:outline-none" rows="4" placeholder="Optional"></textarea>
+</label>
+<p id="cancel-modal-error" class="hidden text-sm text-red-500"></p>
+</div>
+<div class="flex justify-end gap-3 border-t border-slate-200 dark:border-slate-700/50 px-5 py-4">
+<button id="cancel-modal-dismiss" class="rounded-lg border border-slate-200 dark:border-slate-600 px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Close</button>
+<button id="cancel-modal-submit" class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition-opacity">Cancel Meeting</button>
+</div>
+</div>
+</div>
+<script>
+(() => {
+  const refreshButton = document.getElementById("refresh-button");
+  const meetingsBody = document.getElementById("meetings-body");
+  const tableElement = meetingsBody ? meetingsBody.closest("table") : null;
+  const emptyState = document.getElementById("meetings-empty-state");
+  const emptyStateMessage = emptyState ? emptyState.querySelector("p") : null;
+  const errorState = document.getElementById("meetings-error-state");
+  const errorMessage = errorState ? errorState.querySelector("p") : null;
+
+  const selectedTitle = document.getElementById("selected-title");
+  const selectedTime = document.getElementById("selected-time");
+  const selectedMeetingId = document.getElementById("selected-meeting-id");
+  const selectedStatus = document.getElementById("selected-status");
+  const selectedCancelReason = document.getElementById("selected-cancel-reason");
+  const selectedRoom = document.getElementById("selected-room");
+  const selectedOrganizer = document.getElementById("selected-organizer");
+  const selectedJoinLink = document.getElementById("selected-join-link");
+
+  const joinButton = document.getElementById("join-button");
+  const cancelButton = document.getElementById("cancel-button");
+  const cancelModal = document.getElementById("cancel-modal");
+  const cancelModalClose = document.getElementById("cancel-modal-close");
+  const cancelModalDismiss = document.getElementById("cancel-modal-dismiss");
+  const cancelModalSubmit = document.getElementById("cancel-modal-submit");
+  const cancelReasonInput = document.getElementById("cancel-reason");
+  const cancelModalMeeting = document.getElementById("cancel-modal-meeting");
+  const cancelModalError = document.getElementById("cancel-modal-error");
+
+  if (!refreshButton || !meetingsBody || !tableElement || !joinButton || !cancelButton || !cancelModal || !cancelModalClose || !cancelModalDismiss || !cancelModalSubmit || !cancelReasonInput || !selectedStatus || !selectedCancelReason || !cancelModalMeeting || !cancelModalError) {
+    return;
+  }
+
+  const state = {
+    meetings: [],
+    selectedMeetingId: null,
+    isLoading: false,
+  };
+
+  const cancelModalSubmitDefaultText = cancelModalSubmit.textContent;
+  let cancelModalPreviousFocus = null;
+
+  const dateFormatter = new Intl.DateTimeFormat(undefined, {month: "short", day: "numeric"});
+  const longDateFormatter = new Intl.DateTimeFormat(undefined, {weekday: "short", month: "short", day: "numeric"});
+  const timeFormatter = new Intl.DateTimeFormat(undefined, {hour: "numeric", minute: "2-digit"});
+
+  refreshButton.addEventListener("click", () => {
+    loadMeetings({preserveSelection: true, preferredMeetingId: state.selectedMeetingId});
+  });
+
+  joinButton.addEventListener("click", () => {
+    const meeting = getSelectedMeeting();
+    if (meeting && meeting.joinLink) {
+      window.open(meeting.joinLink, "_blank", "noopener");
+    }
+  });
+
+  cancelButton.addEventListener("click", () => {
+    if (cancelButton.disabled) {
+      return;
+    }
+    const meeting = getSelectedMeeting();
+    if (meeting) {
+      openCancelModal(meeting);
+    }
+  });
+
+  [cancelModalClose, cancelModalDismiss].forEach((button) => {
+    button.addEventListener("click", () => {
+      if (isCancelModalOpen()) {
+        closeCancelModal();
+      }
+    });
+  });
+
+  cancelModal.addEventListener("click", (event) => {
+    if (event.target === cancelModal) {
+      closeCancelModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isCancelModalOpen()) {
+      closeCancelModal();
+    }
+  });
+
+  cancelModalSubmit.addEventListener("click", (event) => {
+    event.preventDefault();
+    submitCancellation();
+  });
+
+  cancelReasonInput.addEventListener("input", () => {
+    if (!cancelModalError.classList.contains("hidden")) {
+      cancelModalError.classList.add("hidden");
+    }
+    cancelModalError.textContent = "";
+  });
+
+  function setLoading(isLoading) {
+    state.isLoading = isLoading;
+    refreshButton.disabled = isLoading;
+    refreshButton.classList.toggle("opacity-60", isLoading);
+    refreshButton.classList.toggle("cursor-not-allowed", isLoading);
+    const icon = refreshButton.querySelector(".material-symbols-outlined");
+    if (icon) {
+      icon.classList.toggle("animate-spin", isLoading);
+    }
+    const label = refreshButton.querySelector("span:last-child");
+    if (label) {
+      label.textContent = isLoading ? "Refreshing…" : "Refresh";
+    }
+    if (isLoading) {
+      if (emptyStateMessage) {
+        emptyStateMessage.textContent = "Loading meetings…";
+      }
+      showEmptyState();
+      hideError();
+    } else if (emptyStateMessage) {
+      emptyStateMessage.textContent = "No meetings";
+    }
+  }
+
+  function showEmptyState() {
+    if (tableElement) {
+      tableElement.classList.add("hidden");
+    }
+    if (emptyState) {
+      emptyState.classList.remove("hidden");
+    }
+  }
+
+  function hideEmptyState() {
+    if (tableElement) {
+      tableElement.classList.remove("hidden");
+    }
+    if (emptyState) {
+      emptyState.classList.add("hidden");
+    }
+  }
+
+  function showError(message) {
+    if (errorState && errorMessage) {
+      errorMessage.textContent = message || errorMessage.textContent;
+      errorState.classList.remove("hidden");
+    }
+  }
+
+  function hideError() {
+    if (errorState) {
+      errorState.classList.add("hidden");
+    }
+  }
+
+  function getNow() {
+    return new Date();
+  }
+
+  function normalizeMeetings(payload) {
+    if (!payload) {
+      return [];
+    }
+    if (Array.isArray(payload)) {
+      return payload.map(normalizeMeeting).filter(Boolean);
+    }
+    if (Array.isArray(payload.meetings)) {
+      return payload.meetings.map(normalizeMeeting).filter(Boolean);
+    }
+    if (Array.isArray(payload.items)) {
+      return payload.items.map(normalizeMeeting).filter(Boolean);
+    }
+    return [];
+  }
+
+  function normalizeMeeting(raw) {
+    if (!raw) {
+      return null;
+    }
+    const startString = raw.start?.dateTime || raw.start?.date || raw.start;
+    const endString = raw.end?.dateTime || raw.end?.date || raw.end;
+    const start = toDate(startString);
+    const end = toDate(endString);
+    if (!start || !end) {
+      return null;
+    }
+    const attendees = Array.isArray(raw.attendees) ? raw.attendees : [];
+    const roomAttendee = attendees.find((attendee) => attendee && attendee.resource);
+    const conferenceEntryPoint = raw.conferenceData?.entryPoints?.find((entry) => entry.entryPointType === "video") || null;
+    const joinLink = raw.joinLink || raw.hangoutLink || conferenceEntryPoint?.uri || "";
+    const organizer = typeof raw.organizer === "string"
+      ? {email: raw.organizer}
+      : {
+          email: raw.organizer?.email || "",
+          displayName: raw.organizer?.displayName || "",
+        };
+    const primaryId = raw.meetingId || raw.id || raw.conferenceData?.conferenceId || conferenceEntryPoint?.meetingCode || "";
+    const cancellationReason = raw.possibl?.cancellationReason
+      || raw.extendedProperties?.private?.possiblCancellationReason
+      || raw.extendedProperties?.shared?.possiblCancellationReason
+      || "";
+    return {
+      id: primaryId || `${start.getTime()}-${(raw.summary || "meeting")}`,
+      summary: raw.summary || raw.title || "Untitled meeting",
+      meetingCode: primaryId || conferenceEntryPoint?.meetingCode || raw.hangoutLink || raw.id || "—",
+      start,
+      end,
+      attendees,
+      organizer,
+      joinLink,
+      htmlLink: raw.htmlLink || "",
+      roomName: raw.room?.displayName || roomAttendee?.displayName || raw.location || "",
+      roomEmail: raw.room?.email || roomAttendee?.email || "",
+      status: raw.status || "confirmed",
+      cancellationReason,
+      raw,
+    };
+  }
+
+  function toDate(value) {
+    if (!value) {
+      return null;
+    }
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+
+  function isCancelModalOpen() {
+    return !cancelModal.classList.contains("hidden");
+  }
+
+  function openCancelModal(meeting) {
+    cancelModalPreviousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    cancelModal.dataset.meetingId = meeting.id;
+    if (cancelModalMeeting) {
+      const windowLabel = `${longDateFormatter.format(meeting.start)} · ${timeFormatter.format(meeting.start)} - ${timeFormatter.format(meeting.end)}`;
+      cancelModalMeeting.textContent = `Cancelling "${meeting.summary}" (${windowLabel})`;
+    }
+    cancelModalError.classList.add("hidden");
+    cancelModalError.textContent = "";
+    cancelReasonInput.value = "";
+    cancelModal.classList.remove("hidden");
+    cancelModal.classList.add("flex");
+    document.body.classList.add("overflow-hidden");
+    requestAnimationFrame(() => {
+      cancelReasonInput.focus();
+      cancelReasonInput.setSelectionRange(cancelReasonInput.value.length, cancelReasonInput.value.length);
+    });
+  }
+
+  function closeCancelModal() {
+    cancelModal.classList.add("hidden");
+    cancelModal.classList.remove("flex");
+    cancelModal.removeAttribute("data-meeting-id");
+    cancelReasonInput.value = "";
+    cancelModalError.classList.add("hidden");
+    cancelModalError.textContent = "";
+    if (cancelModalMeeting) {
+      cancelModalMeeting.textContent = "";
+    }
+    document.body.classList.remove("overflow-hidden");
+    const previousFocus = cancelModalPreviousFocus;
+    cancelModalPreviousFocus = null;
+    if (previousFocus && typeof previousFocus.focus === "function") {
+      previousFocus.focus();
+    } else if (!cancelButton.disabled) {
+      cancelButton.focus();
+    } else {
+      refreshButton.focus();
+    }
+  }
+
+  async function submitCancellation() {
+    const meetingId = cancelModal.dataset.meetingId;
+    if (!meetingId || cancelModalSubmit.disabled) {
+      return;
+    }
+    const meeting = state.meetings.find((item) => item.id === meetingId) || null;
+    const reason = cancelReasonInput.value.trim();
+    cancelModalSubmit.disabled = true;
+    cancelModalSubmit.textContent = "Cancelling…";
+    cancelModalError.classList.add("hidden");
+    cancelModalError.textContent = "";
+    try {
+      const response = await fetch(`/api/meetings/${encodeURIComponent(meetingId)}/cancel`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify({reason}),
+      });
+      if (!response.ok) {
+        throw new Error(`Request failed: ${response.status}`);
+      }
+      if (meeting) {
+        meeting.status = "cancelled";
+        meeting.cancellationReason = reason;
+      }
+      closeCancelModal();
+      await loadMeetings({preferredMeetingId: meetingId, preserveSelection: true});
+    } catch (error) {
+      console.error("Failed to cancel meeting", error);
+      cancelModalError.textContent = "Unable to cancel meeting right now. Please try again.";
+      cancelModalError.classList.remove("hidden");
+    } finally {
+      cancelModalSubmit.disabled = false;
+      cancelModalSubmit.textContent = cancelModalSubmitDefaultText;
+    }
+  }
+
+  function renderMeetings() {
+    meetingsBody.innerHTML = "";
+    if (!state.meetings.length) {
+      if (!state.isLoading && emptyStateMessage) {
+        emptyStateMessage.textContent = "No meetings";
+        showEmptyState();
+      }
+      return;
+    }
+    hideEmptyState();
+    const now = getNow();
+    state.meetings.forEach((meeting) => {
+      const tr = document.createElement("tr");
+      tr.dataset.meetingId = meeting.id;
+      tr.className = "border-b dark:border-slate-700/50 cursor-pointer transition-colors bg-white dark:bg-background-dark hover:bg-slate-50 dark:hover:bg-slate-800/50";
+      const isSelected = state.selectedMeetingId === meeting.id;
+      const isPast = meeting.end.getTime() < now.getTime();
+      const isCancelled = isStatusCancelled(meeting.status);
+      const happeningNow = meeting.start.getTime() <= now.getTime() && now.getTime() <= meeting.end.getTime();
+      if (isSelected) {
+        tr.classList.add("bg-primary/10", "dark:bg-primary/20", "text-primary", "font-semibold");
+      }
+      if (isPast || isCancelled) {
+        tr.classList.add("opacity-60");
+      } else if (happeningNow && !isSelected) {
+        tr.classList.add("bg-primary/5", "dark:bg-primary/10");
+      }
+      if (isCancelled && !isSelected) {
+        tr.classList.add("italic");
+      }
+      tr.tabIndex = 0;
+      tr.setAttribute("aria-selected", isSelected ? "true" : "false");
+
+      const dateCell = document.createElement("td");
+      dateCell.className = "px-6 py-4 whitespace-nowrap";
+      dateCell.textContent = dateFormatter.format(meeting.start);
+
+      const timeCell = document.createElement("td");
+      timeCell.className = "px-6 py-4 whitespace-nowrap";
+      timeCell.textContent = `${timeFormatter.format(meeting.start)} - ${timeFormatter.format(meeting.end)}`;
+
+      const idCell = document.createElement("td");
+      idCell.className = "px-6 py-4 font-medium whitespace-nowrap";
+      idCell.textContent = meeting.meetingCode;
+
+      const statusCounts = buildStatusCounts(meeting.attendees);
+
+      const confirmedCell = document.createElement("td");
+      confirmedCell.className = "px-6 py-4 text-center";
+      confirmedCell.textContent = String(statusCounts.confirmed);
+
+      const declinedCell = document.createElement("td");
+      declinedCell.className = "px-6 py-4 text-center";
+      declinedCell.textContent = String(statusCounts.declined);
+
+      const optionalCell = document.createElement("td");
+      optionalCell.className = "px-6 py-4 text-center";
+      optionalCell.textContent = String(statusCounts.optional);
+
+      tr.append(dateCell, timeCell, idCell, confirmedCell, declinedCell, optionalCell);
+
+      const handleSelection = () => {
+        if (state.selectedMeetingId === meeting.id) {
+          return;
+        }
+        state.selectedMeetingId = meeting.id;
+        renderMeetings();
+        renderSelectedMeeting();
+      };
+
+      tr.addEventListener("click", handleSelection);
+      tr.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          handleSelection();
+        }
+      });
+
+      meetingsBody.appendChild(tr);
+    });
+  }
+
+  function humanizeStatus(status) {
+    if (!status) {
+      return "—";
+    }
+    const normalized = String(status).toLowerCase();
+    switch (normalized) {
+      case "cancelled":
+      case "canceled":
+        return "Cancelled";
+      case "confirmed":
+        return "Confirmed";
+      case "tentative":
+        return "Tentative";
+      default:
+        return normalized.charAt(0).toUpperCase() + normalized.slice(1);
+    }
+  }
+
+  function renderSelectedMeeting() {
+    const meeting = getSelectedMeeting();
+    if (!meeting) {
+      selectedTitle.textContent = "—";
+      selectedTime.textContent = "—";
+      selectedMeetingId.textContent = "—";
+      selectedStatus.textContent = "—";
+      selectedCancelReason.textContent = "—";
+      selectedStatus.classList.remove("text-red-500", "text-green-600", "text-amber-500");
+      selectedRoom.textContent = "—";
+      selectedOrganizer.textContent = "—";
+      selectedJoinLink.textContent = "—";
+      joinButton.disabled = true;
+      cancelButton.disabled = true;
+      joinButton.removeAttribute("data-meeting-id");
+      cancelButton.removeAttribute("data-meeting-id");
+      return;
+    }
+    const now = getNow();
+    const happeningNow = meeting.start.getTime() <= now.getTime() && now.getTime() <= meeting.end.getTime();
+    const isCancelable = meeting.end.getTime() > now.getTime() && meeting.status !== "cancelled";
+
+    const normalizedStatus = meeting.status ? String(meeting.status).toLowerCase() : "";
+    const statusLabel = humanizeStatus(meeting.status);
+    const isCancelled = isStatusCancelled(meeting.status);
+
+    selectedTitle.textContent = meeting.summary;
+    selectedMeetingId.textContent = meeting.meetingCode;
+    selectedTime.textContent = `${longDateFormatter.format(meeting.start)} · ${timeFormatter.format(meeting.start)} - ${timeFormatter.format(meeting.end)}`;
+    selectedStatus.textContent = statusLabel;
+    selectedStatus.classList.remove("text-red-500", "text-green-600", "text-amber-500");
+    if (isCancelled) {
+      selectedStatus.classList.add("text-red-500");
+    } else if (normalizedStatus === "confirmed") {
+      selectedStatus.classList.add("text-green-600");
+    } else if (normalizedStatus === "tentative") {
+      selectedStatus.classList.add("text-amber-500");
+    }
+
+    selectedCancelReason.textContent = isCancelled
+      ? (meeting.cancellationReason && meeting.cancellationReason.trim() ? meeting.cancellationReason : "No reason provided")
+      : "—";
+
+    if (meeting.roomName || meeting.roomEmail) {
+      selectedRoom.textContent = meeting.roomName && meeting.roomEmail
+        ? `${meeting.roomName} (${meeting.roomEmail})`
+        : meeting.roomName || meeting.roomEmail;
+    } else {
+      selectedRoom.textContent = "—";
+    }
+
+    const organizerLabel = meeting.organizer?.displayName
+      ? `${meeting.organizer.displayName}${meeting.organizer.email ? ` (${meeting.organizer.email})` : ""}`
+      : meeting.organizer?.email || "—";
+    selectedOrganizer.textContent = organizerLabel;
+
+    selectedJoinLink.textContent = "";
+    if (meeting.joinLink) {
+      const link = document.createElement("a");
+      link.href = meeting.joinLink;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.className = "hover:underline break-all";
+      link.textContent = meeting.joinLink;
+      selectedJoinLink.appendChild(link);
+    } else {
+      selectedJoinLink.textContent = "—";
+    }
+
+    joinButton.disabled = !happeningNow || !meeting.joinLink;
+    if (meeting.joinLink) {
+      joinButton.setAttribute("data-meeting-id", meeting.id);
+    } else {
+      joinButton.removeAttribute("data-meeting-id");
+    }
+
+    cancelButton.disabled = !isCancelable;
+    if (isCancelable) {
+      cancelButton.setAttribute("data-meeting-id", meeting.id);
+    } else {
+      cancelButton.removeAttribute("data-meeting-id");
+    }
+  }
+
+  function getSelectedMeeting() {
+    if (!state.selectedMeetingId) {
+      return null;
+    }
+    return state.meetings.find((meeting) => meeting.id === state.selectedMeetingId) || null;
+  }
+
+  function selectInitialMeeting() {
+    if (!state.meetings.length) {
+      state.selectedMeetingId = null;
+      renderSelectedMeeting();
+      return;
+    }
+    const now = getNow();
+    const candidates = state.meetings.filter((meeting) => !isStatusCancelled(meeting.status));
+    const pool = candidates.length ? candidates : state.meetings;
+    const happening = pool.find((meeting) => meeting.start.getTime() <= now.getTime() && now.getTime() <= meeting.end.getTime());
+    const upcoming = pool.find((meeting) => meeting.start.getTime() > now.getTime());
+    const fallback = pool[0];
+    const selection = happening || upcoming || fallback;
+    state.selectedMeetingId = selection ? selection.id : null;
+    renderSelectedMeeting();
+  }
+
+  function buildStatusCounts(attendees) {
+    return attendees.reduce((accumulator, attendee) => {
+      if (!attendee || attendee.resource) {
+        return accumulator;
+      }
+      if (attendee.self) {
+        return accumulator;
+      }
+      if (attendee.optional) {
+        accumulator.optional += 1;
+      }
+      if (attendee.responseStatus === "accepted") {
+        accumulator.confirmed += 1;
+      } else if (attendee.responseStatus === "declined") {
+        accumulator.declined += 1;
+      }
+      return accumulator;
+    }, {confirmed: 0, declined: 0, optional: 0});
+  }
+
+  function isStatusCancelled(status) {
+    if (!status) {
+      return false;
+    }
+    const normalized = String(status).toLowerCase();
+    return normalized === "cancelled" || normalized === "canceled";
+  }
+
+  async function loadMeetings(options = {}) {
+    const {preferredMeetingId = null, preserveSelection = false} = options || {};
+    hideError();
+    setLoading(true);
+    try {
+      const response = await fetch("/api/meetings/today", {headers: {"Accept": "application/json"}});
+      if (response.status === 401) {
+        // Redirigez vers une page d'authentification ou affichez un message
+        window.location.href = "/auth"; // À adapter selon votre backend
+        return;
+      }
+      if (!response.ok) {
+        throw new Error(`Request failed: ${response.status}`);
+      }
+      const payload = await response.json();
+      state.meetings = normalizeMeetings(payload);
+      if (!state.meetings.length && Array.isArray(payload.sampleData)) {
+        state.meetings = normalizeMeetings(payload.sampleData);
+      }
+      state.meetings.sort((a, b) => a.start.getTime() - b.start.getTime());
+      const hasPreferred = preferredMeetingId && state.meetings.some((meeting) => meeting.id === preferredMeetingId);
+      const hasExistingSelection = state.selectedMeetingId && state.meetings.some((meeting) => meeting.id === state.selectedMeetingId);
+      if (hasPreferred) {
+        state.selectedMeetingId = preferredMeetingId;
+      } else if (preserveSelection && hasExistingSelection) {
+        // keep existing selection
+      } else {
+        selectInitialMeeting();
+      }
+    } catch (error) {
+      console.error("Failed to load meetings", error);
+      if (!state.meetings.length) {
+        showError("We couldn't load meetings. Please try again.");
+        selectInitialMeeting();
+      } else {
+        showError("Some data may be out of date. Please try again.");
+      }
+    } finally {
+      setLoading(false);
+      renderMeetings();
+      renderSelectedMeeting();
+    }
+  }
+
+  loadMeetings();
+})();
+</script>
+</body></html>
